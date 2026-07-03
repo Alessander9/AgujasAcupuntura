@@ -1,0 +1,44 @@
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editores y herramientas locales
+.vscode/
+.idea/
+*.code-workspace
+
+# Cachos y temporales
+.tmp/
+.cache/
+tmp/
+temp/
+*.log
+*.tmp
+*.temp
+
+# Dependencias y builds comunes
+node_modules/
+dist/
+build/
+coverage/
+.parcel-cache/
+.next/
+.nuxt/
+.svelte-kit/
+
+# Archivos de respaldo
+*.bak
+*.old
+*.orig
+*.rej
+
+# Exportaciones temporales
+*.xlsx
+*.csv
+*.tsv
+
+# Notas locales no versionadas
+NOTAS-LOCALES.md
+TODO-LOCAL.md
+

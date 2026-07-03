@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@source "../productos.html";
+
+@theme {
+        --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+        --color-brand-50: #eef7fb;
+        --color-brand-100: #d8edf6;
+        --color-brand-200: #b7dceb;
+        --color-brand-300: #8dc5dd;
+        --color-brand-400: #5ea7ca;
+        --color-brand-500: #3c8ab0;
+        --color-brand-600: #286a8a;
+        --color-brand-700: #1a4f70;
+        --color-brand-800: #163f59;
+        --color-brand-900: #143549;
+      }
+
+      @layer base {
+        html,
+        body {
+          font-family: var(--font-sans);
+        }
+      }
+
+      @layer components {
+        .nav-link {
+          @apply relative inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-sm font-medium text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-800 hover:shadow-[0_10px_24px_rgba(26,79,112,.12)];
+        }
+
+        .mobile-link {
+          @apply flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-300 hover:bg-brand-50 hover:text-brand-800 hover:shadow-[0_10px_24px_rgba(26,79,112,.08)];
+        }
+
+        .submenu-link {
+          @apply block rounded-xl px-3 py-2 text-sm text-slate-600 transition-all duration-300 hover:bg-brand-50 hover:text-brand-800 hover:translate-x-1;
+        }
+
+        .course-panel {
+          @apply absolute left-0 top-full mt-4 w-[18rem] rounded-3xl border border-slate-200/80 bg-white/96 p-3 shadow-[0_20px_60px_rgba(15,23,42,.16)] backdrop-blur-xl;
+        }
+
+        .course-subpanel {
+          @apply invisible absolute left-full top-0 ml-3 w-[19rem] translate-x-2 rounded-3xl border border-slate-200/80 bg-white/98 p-3 opacity-0 shadow-[0_20px_60px_rgba(15,23,42,.18)] transition-all duration-300;
+        }
+      }
+

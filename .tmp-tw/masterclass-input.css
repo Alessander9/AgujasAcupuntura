@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@source "../masterclass-control-de-peso.html";
+@theme { --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; }
+@layer base { html, body { font-family: var(--font-sans); background: #fbfcf8; color: #0f172a; } }

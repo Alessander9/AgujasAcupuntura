@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@source "../masterclass-trastornos-genitourinarios.html";
+
+@theme { --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; }
+    @layer base { html, body { font-family: var(--font-sans); background: #fcfafb; color: #0f172a; } }
+    .floating-wa { position: fixed; right: 16px; bottom: 18px; z-index: 9999; }
+    .wa-button { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 999px; background: #22c55e; color: #fff; box-shadow: 0 18px 34px rgba(34,197,94,.28); transition: transform .25s ease, box-shadow .25s ease; }
+    .wa-button:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 24px 44px rgba(34,197,94,.34); }
+    .wa-button svg { width: 29px; height: 29px; fill: currentColor; }
+      @media (max-width: 767px) {
+      body { overflow-x: hidden; }
+      main, section, article, aside, div { min-width: 0; }
+      main { width: 100%; }
+      [class*="max-w-7xl"] { max-width: 100% !important; }
+      [class*="grid-cols-"], [class*="lg:grid-cols"], [class*="md:grid-cols"], [class*="sm:grid-cols"], [class*="xl:grid-cols"] { grid-template-columns: 1fr !important; }
+      .hero-shell, .hero-stats, .hero-side-note { grid-template-columns: 1fr !important; }
+      .hero-shell > *, .hero-copy-panel, .hero-visual-panel, .hero-heading { min-width: 0 !important; max-width: 100% !important; width: 100%; }
+      .hero-heading { justify-items: center; text-align: center; }
+      .hero-stat, .hero-note-card { text-align: center; }
+      .hero-stat-label { justify-content: center; }
+      .hero-kicker { width: 100% !important; justify-content: center !important; text-align: center; }
+      .hero-summary, .hero-contact-line, .hero-note-value, .hero-stat-value, .hero-poster-title { max-width: 100% !important; word-break: break-word; overflow-wrap: anywhere; }
+      .hero-cta-row, .hero-chip-row { justify-content: center; }
+      .hero-cta-row > a, .hero-cta-primary, .hero-cta-secondary { width: 100%; }
+      .hero-poster-shell, .hero-poster-stage, .hero-poster-meta { width: 100%; max-width: 100%; }
+      .hero-poster-meta { justify-content: center; text-align: center; }
+      h1 { font-size: clamp(2rem, 9.6vw, 3.15rem) !important; line-height: .96 !important; letter-spacing: -0.05em !important; overflow-wrap: anywhere; }
+      h2 { font-size: clamp(1.45rem, 7vw, 2.15rem) !important; line-height: 1.04 !important; overflow-wrap: anywhere; }
+      h3 { overflow-wrap: anywhere; }
+      p, li, a, span { overflow-wrap: anywhere; }
+      img { height: auto; max-width: 100%; }
+      .card-modern, .course-hero { margin-inline: auto; }
+      .floating-wa { right: 10px !important; bottom: 10px !important; }
+    }
+
+    @media (max-width: 480px) {
+      body { min-width: 0; }
+      main { padding-left: 10px !important; padding-right: 10px !important; }
+      section { overflow: hidden; }
+      .course-hero, .card-modern { border-radius: 22px !important; }
+      .hero-summary { font-size: 13.5px !important; line-height: 1.72 !important; text-align: center; }
+      .hero-contact-line { font-size: 10px !important; line-height: 1.7 !important; text-align: center; }
+      .hero-chip { justify-content: center; }
+      .hero-stat, .hero-note-card, .hero-poster-meta { border-radius: 18px !important; }
+      .wa-button { width: 52px !important; height: 52px !important; }
+      .wa-button svg { width: 23px !important; height: 23px !important; }
+    }
+
