@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller de Stretching Terapéutico | INSTEIP</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <style>
+    html, body { font-family:"Inter",sans-serif; background:#f8fafc; color:#0f172a; overflow-x:hidden; scroll-behavior:smooth; margin:0; min-width:0; width:100%; }
+    * { box-sizing:border-box; }
+    img { display:block; max-width:100%; }
+    a, button { touch-action:manipulation; }
+    .material-symbols-outlined { vertical-align:middle; line-height:1; font-variation-settings:"FILL" 0,"wght" 500,"GRAD" 0,"opsz" 24; }
+    .glass { background:rgba(255,255,255,.08); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.12); }
+    .card-modern { position:relative; overflow:hidden; border-radius:1.5rem; border:1px solid rgba(226,232,240,.9); background:#fff; box-shadow:0 16px 40px rgba(15,23,42,.06); transition:transform .35s ease, box-shadow .35s ease; }
+    .card-modern:hover { transform:translateY(-8px); box-shadow:0 24px 60px rgba(15,23,42,.12); }
+    .card-modern::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(26,79,112,.03), transparent 35%); pointer-events:none; }
+    .course-hero { background:radial-gradient(circle at 14% 18%, rgba(249,115,22,.22), transparent 22%), radial-gradient(circle at 82% 14%, rgba(96,165,250,.18), transparent 24%), linear-gradient(135deg, #0b1624 0%, #133250 48%, #1b5276 100%); }
+    .accent-ring { box-shadow:0 0 0 1px rgba(255,255,255,.08) inset; }
+    .hero-shell { position:relative; z-index:1; display:grid; gap:1.5rem; align-items:start; }
+    .hero-copy-panel { display:flex; flex-direction:column; justify-content:space-between; gap:1.5rem; }
+    .hero-kicker { display:inline-flex; align-items:center; gap:.65rem; width:max-content; max-width:100%; padding:.78rem 1.05rem; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.1); color:rgba(255,255,255,.94); font-size:11px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; box-shadow:inset 0 1px 0 rgba(255,255,255,.1); }
+    .hero-heading { max-width:42rem; display:grid; gap:1rem; }
+    .hero-summary { max-width:41rem; color:rgba(255,255,255,.82); font-size:15px; line-height:1.9; }
+    .hero-contact-line { color:rgba(255,255,255,.56); font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .hero-chip-row { display:flex; flex-wrap:wrap; gap:.65rem; }
+    .hero-chip { display:inline-flex; align-items:center; gap:.48rem; padding:.72rem .92rem; border-radius:999px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.1); color:#fff; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .hero-chip .material-symbols-outlined { font-size:16px; color:#7dd3fc; }
+    .hero-cta-row { display:flex; flex-wrap:wrap; gap:.9rem; align-items:center; }
+    .hero-cta-primary { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:52px; padding:0 1.3rem; border-radius:999px; background:linear-gradient(135deg, #f97316, #fb923c); color:#fff; font-size:14px; font-weight:900; box-shadow:0 18px 34px rgba(249,115,22,.28); transition:transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+    .hero-cta-primary:hover { transform:translateY(-2px); box-shadow:0 24px 42px rgba(249,115,22,.34); filter:saturate(1.06); }
+    .hero-cta-secondary { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:52px; padding:0 1.25rem; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:#fff; font-size:14px; font-weight:800; transition:transform .25s ease, background .25s ease, border-color .25s ease; }
+    .hero-cta-secondary:hover { transform:translateY(-2px); background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.22); }
+    .hero-stats { display:grid; gap:.85rem; grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .hero-stat { position:relative; overflow:hidden; border-radius:1.45rem; padding:1rem 1rem 1.05rem; border:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.06)); box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+    .hero-stat::before { content:""; position:absolute; inset:auto -18% 0 auto; width:120px; height:120px; border-radius:999px; background:radial-gradient(circle, rgba(125,211,252,.16), transparent 70%); pointer-events:none; }
+    .hero-stat-label { display:inline-flex; align-items:center; gap:.45rem; color:rgba(255,255,255,.58); font-size:10px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .hero-stat-label .material-symbols-outlined { font-size:15px; color:#7dd3fc; }
+    .hero-stat-value { margin-top:.6rem; color:#fff; font-size:17px; font-weight:800; line-height:1.5; }
+    .hero-visual-panel { position:relative; display:flex; flex-direction:column; gap:1rem; min-width:0; align-self:stretch; }
+    .hero-poster-shell { position:relative; flex:none; min-height:0; overflow:hidden; border-radius:2rem; padding:0; border:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); box-shadow:0 24px 60px rgba(2,6,23,.2); }
+    .hero-poster-shell::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at top, rgba(255,255,255,.1), transparent 42%); pointer-events:none; }
+    .hero-poster-stage { position:relative; display:block; min-height:0; height:auto; border-radius:1.55rem; padding:0; background:linear-gradient(180deg, rgba(238,246,252,.96), rgba(220,233,244,.94)); box-shadow:inset 0 1px 0 rgba(255,255,255,.9); line-height:0; }
+    .hero-poster-image { display:block; width:100%; height:auto; max-height:none; object-fit:contain; object-position:center center; filter:drop-shadow(0 24px 36px rgba(15,23,42,.16)); border-radius:1.55rem; }
+    .hero-poster-meta { position:static; margin-top:.9rem; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:.75rem; padding:1rem 1.05rem; border-radius:1.4rem; background:rgba(8,15,26,.72); border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(10px); }
+    .hero-poster-meta p { margin:0; }
+    .hero-poster-caption { color:rgba(255,255,255,.62); font-size:10px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+    .hero-poster-title { margin-top:.35rem !important; color:#fff; font-size:15px; font-weight:800; line-height:1.45; max-width:18rem; }
+    .hero-poster-price { color:#fde68a; font-size:1.2rem; font-weight:900; letter-spacing:-.04em; }
+    .hero-side-note { display:grid; gap:.75rem; grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .hero-note-card { border-radius:1.3rem; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.08); padding:.95rem 1rem; }
+    .hero-note-label { color:rgba(255,255,255,.54); font-size:10px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .hero-note-value { margin-top:.45rem; color:#fff; font-size:14px; font-weight:800; line-height:1.55; }
+    .floating-wa { position:fixed; right:16px; bottom:18px; z-index:9999; }
+    .wa-button { display:grid; place-items:center; width:60px; height:60px; border-radius:999px; background:#22c55e; color:#fff; box-shadow:0 18px 34px rgba(34,197,94,.28); transition:transform .25s ease, box-shadow .25s ease; }
+    .wa-button:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 24px 44px rgba(34,197,94,.34); }
+    .wa-button svg { width:29px; height:29px; fill:currentColor; }
+    .embed-mode #navbar { position:static; padding-top:0; padding-inline:0; }
+    .embed-mode #navbar > div { max-width:none; border-radius:0 0 24px 24px; box-shadow:0 12px 34px rgba(15,23,42,.08); }
+    .embed-mode main { max-width:none; padding-top:12px; padding-inline:12px; }
+    .embed-mode .floating-wa { right:12px; bottom:12px; }
+    .embed-mode .course-hero { border-radius:26px; }
+    @media (max-width: 1023px) {
+      .card-modern:hover { transform:none; box-shadow:0 16px 40px rgba(15,23,42,.06); }
+    }
+    @media (max-width: 767px) {
+      #navbar { position:static; padding:10px 10px 0; }
+      #navbar > div { gap:10px; border-radius:22px; padding:12px; }
+      #navbar a { font-size:13px !important; }
+      .course-hero { border-radius:28px; }
+      .hero-shell { gap:1.15rem; }
+      .hero-kicker { width:100%; justify-content:center; }
+      .hero-summary { font-size:14px; line-height:1.75; }
+      .hero-contact-line { font-size:11px; line-height:1.8; }
+      .hero-chip-row { gap:.5rem; }
+      .hero-chip { padding:.64rem .8rem; font-size:10px; }
+      .hero-cta-row { display:grid; grid-template-columns:1fr; }
+      .hero-cta-primary, .hero-cta-secondary { width:100%; }
+      .hero-stats, .hero-side-note { grid-template-columns:1fr; }
+      .hero-poster-shell { padding:0; }
+      .hero-poster-stage { min-height:0; height:auto; padding:0; }
+      .hero-poster-image { max-height:none; }
+      .hero-poster-meta { margin-top:.75rem; }
+      .floating-wa { right:12px; bottom:12px; }
+      .wa-button { width:54px; height:54px; }
+      .wa-button svg { width:24px; height:24px; }
+    }
+  </style>
+  <style>
+    /* Ocultar barra de desplazamiento interna en Wix/iframe */
+    html, body {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="min-h-screen">
+    <!-- NAVBAR -->
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-5 sm:pt-4 lg:px-8">
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between rounded-[1.2rem] border border-white/60 bg-white px-3 py-2.5 shadow-[0_10px_40px_rgba(15,23,42,.08)] backdrop-blur-xl sm:rounded-[1.75rem] sm:px-5 sm:py-3 lg:px-6">
+        <a href="https://www.agujasacupunturaperu.com/demox" class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div
+            class="grid h-9 w-9 place-items-center rounded-xl bg-[#1a4f70] text-white shadow-lg shadow-[#1a4f70]/20 sm:h-11 sm:w-11 sm:rounded-2xl">
+            <span class="material-symbols-outlined text-[20px] sm:text-[24px]">school</span>
+          </div>
+          <div class="min-w-0">
+            <p
+              class="truncate text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#1a4f70] sm:text-base sm:tracking-[0.22em]">
+              INSTEIP</p>
+            <p
+              class="hidden truncate text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500 sm:block sm:text-[11px]">
+              Cursos y terapias integrales</p>
+          </div>
+        </a>
+
+        <div id="desktopMenu" class="hidden items-center gap-2 lg:flex">
+          <a class="inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#1a4f70]"
+            href="https://www.agujasacupunturaperu.com/demox">Inicio</a>
+
+          <div id="desktopCoursesWrap" class="relative">
+            <button id="desktopCoursesToggle" type="button" aria-expanded="false"
+              class="inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#1a4f70]">
+              Cursos
+              <span id="desktopCoursesChevron"
+                class="material-symbols-outlined text-[18px] transition-transform duration-300">keyboard_arrow_down</span>
+            </button>
+
+            <div id="desktopCoursesMenu"
+              class="absolute left-0 top-full mt-4 hidden w-[18rem] rounded-3xl border border-slate-200/80 bg-white/96 p-3 shadow-[0_20px_60px_rgba(15,23,42,.16)] backdrop-blur-xl">
+              <div class="space-y-1">
+                <div class="relative">
+                  <button id="desktopPresencialesToggle" type="button"
+                    class="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-semibold text-slate-800 transition hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+                    <span class="flex items-center gap-3">
+                      <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#eef7fb] text-[#1a4f70]"><span
+                          class="material-symbols-outlined text-[20px]">location_on</span></span>
+                      Presenciales
+                    </span>
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                  </button>
+                  <div id="desktopPresencialesPanel"
+                    class="absolute left-full top-0 ml-3 hidden w-[24rem] rounded-3xl border border-slate-200/80 bg-white/98 p-3 shadow-[0_20px_60px_rgba(15,23,42,.18)]">
+                    <a href="https://www.agujasacupunturaperu.com/cursos-presenciales-2026"
+                      class="block rounded-xl px-3 py-2 text-sm font-semibold text-[#1a4f70] transition hover:bg-slate-50">Ver
+                      todos los presenciales</a>
+                    <p class="px-3 pt-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-sky-500">Formaciones
+                    </p>
+                    <a href="https://www.agujasacupunturaperu.com/formacion-auriculoterapia"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Formación
+                      de Auriculoterapia</a>
+                    <a href="https://www.agujasacupunturaperu.com/formacion-acupuntura"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Formación
+                      Anual de Acupuntura</a>
+                    <a href="https://www.agujasacupunturaperu.com/formacion-masaje-digitopresion"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Masaje
+                      Terapéutico y Digitopresión</a>
+                    <p class="px-3 pt-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-500">Talleres
+                    </p>
+                    <a href="https://www.agujasacupunturaperu.com/curso-taller-reflexologia-podal"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Taller:
+                      Reflexología Podal</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-taller-acupuntura-en-paralisis-facial"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Taller:
+                      Acupuntura en Parálisis Facial</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-taller-moxibustion-y-ventosas"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Taller:
+                      Moxibustión y Ventosas</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-taller-acupuntura-estetica"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Taller:
+                      Acupuntura Estética</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-taller-streching-terapeutico"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Taller:
+                      Stretching Terapéutico</a>
+                  </div>
+                </div>
+
+                <div class="relative">
+                  <button id="desktopOnlineToggle" type="button"
+                    class="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-semibold text-slate-800 transition hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+                    <span class="flex items-center gap-3">
+                      <span class="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 text-amber-600"><span
+                          class="material-symbols-outlined text-[20px]">laptop_mac</span></span>
+                      Online
+                    </span>
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                  </button>
+                  <div id="desktopOnlinePanel"
+                    class="absolute left-full top-0 ml-3 hidden w-[24rem] rounded-3xl border border-slate-200/80 bg-white/98 p-3 shadow-[0_20px_60px_rgba(15,23,42,.18)]">
+                    <a href="https://www.agujasacupunturaperu.com/cursos-online"
+                      class="block rounded-xl px-3 py-2 text-sm font-semibold text-[#1a4f70] transition hover:bg-slate-50">Ver
+                      toda la oferta online</a>
+                    <p class="px-3 pt-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-cyan-500">Cursos</p>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-auriculoterapia"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Curso
+                      de Auriculoterapia</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-masaje-terapeutico-y-digito"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Curso
+                      de Masaje Terapéutico y Digitopresión</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-formacion-de-acupuntura"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Formación
+                      de Acupuntura</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-reflexologia"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Curso
+                      de Reflexología</a>
+                    <p class="px-3 pt-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-500">Talleres
+                    </p>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-taller-paralisis-facial-ter"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Parálisis
+                      Facial con Terapia Manual</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-taller-paralisis-facial-acu"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Parálisis
+                      Facial con Acupuntura y Fisioterapia</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-taller-acupuntura-estetica"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Taller
+                      de Acupuntura Estética</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-taller-de-streching-terapeu"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Taller
+                      de Stretching Terapéutico</a>
+                    <p class="px-3 pt-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-violet-500">
+                      Seminarios</p>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-seminario-de-acupuntura-tun"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Seminario
+                      de Acupuntura Tung</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-seminario-auriculoterapia-y"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Seminario
+                      Auriculoterapia y Acupuntura en Control de Peso</a>
+                    <a href="https://www.agujasacupunturaperu.com/curso-online-seminario-de-reflexologia"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Seminario
+                      de Reflexología</a>
+                  </div>
+                </div>
+
+                <!-- <div class="relative">
+                  <button id="desktopSesionToggle" type="button"
+                    class="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-semibold text-slate-800 transition hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+                    <span class="flex items-center gap-3">
+                      <span class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-50 text-emerald-600"><span
+                          class="material-symbols-outlined text-[20px]">school</span></span>
+                      Nuevos Cursos
+                    </span>
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                  </button>
+                  <div id="desktopSesionPanel"
+                    class="absolute left-full top-0 ml-3 hidden w-[24rem] rounded-3xl border border-slate-200/80 bg-white/98 p-3 shadow-[0_20px_60px_rgba(15,23,42,.18)]">
+                    <a href="https://www.agujasacupunturaperu.com/sesion-curso1-1"
+                      class="block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Sesion
+                      1</a>
+                  </div>
+                </div> -->
+              </div>
+            </div>
+          </div>
+
+          <div id="desktopMasterclassWrap" class="relative">
+            <button id="desktopMasterclassToggle" type="button" aria-expanded="false"
+              class="inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#1a4f70]">
+              Masterclass
+              <span id="desktopMasterclassChevron"
+                class="material-symbols-outlined text-[18px] transition-transform duration-300">keyboard_arrow_down</span>
+            </button>
+
+            <div id="desktopMasterclassMenu"
+              class="absolute left-0 top-full mt-4 hidden w-[22rem] rounded-3xl border border-slate-200/80 bg-white/96 p-3 shadow-[0_20px_60px_rgba(15,23,42,.16)] backdrop-blur-xl">
+              <div class="space-y-1">
+                <a href="https://www.agujasacupunturaperu.com/masterclass-trastornos-musculoesqueleticos"
+                  class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#eef7fb] text-[#1a4f70]"><span
+                      class="material-symbols-outlined text-[20px]">accessibility_new</span></span>
+                  Trastornos musculoesqueléticos
+                </a>
+                <a href="https://www.agujasacupunturaperu.com/masterclass-trastornos-genitourinarios"
+                  class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-rose-50 text-rose-600"><span
+                      class="material-symbols-outlined text-[20px]">water_drop</span></span>
+                  Trastornos genitourinarios
+                </a>
+                <a href="https://www.agujasacupunturaperu.com/masterclass-control-de-peso"
+                  class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-50 text-emerald-600"><span
+                      class="material-symbols-outlined text-[20px]">monitor_weight</span></span>
+                  Control de peso
+                </a>
+                <a href="https://www.agujasacupunturaperu.com/masterclass-paralisis-facial"
+                  class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 text-amber-600"><span
+                      class="material-symbols-outlined text-[20px]">face_retouching_natural</span></span>
+                  Parálisis facial
+                </a>
+                <a href="https://www.agujasacupunturaperu.com/masterclass-tratamiento-lumbalgia"
+                  class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+                  <span class="grid h-9 w-9 place-items-center rounded-xl bg-violet-50 text-violet-600"><span
+                      class="material-symbols-outlined text-[20px]">airline_seat_flat</span></span>
+                  Tratamiento de lumbalgia
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a class="inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#1a4f70]"
+            href="https://www.agujasacupunturaperu.com/productos-v2">Productos</a>
+          <a class="inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#1a4f70]"
+            href="https://www.agujasacupunturaperu.com/tutorialesinsteip">Tutoriales</a>
+          <a class="inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#1a4f70]"
+            href="https://www.agujasacupunturaperu.com/sobrenosotros">Conócenos</a>
+        </div>
+
+        <div class="hidden items-center gap-3 lg:flex">
+          <a href="https://wa.me/51939371250?text=Hola,%20quiero%20más%20información%20sobre%20INSTEIP." target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-[#d8edf6] hover:bg-[#eef7fb] hover:text-[#1a4f70]">
+            <span class="material-symbols-outlined text-[18px]">call</span>
+            Contactar
+          </a>
+          <a href="https://www.agujasacupunturaperu.com/cursos-presenciales-2026"
+            class="inline-flex items-center gap-2 rounded-full bg-[#1a4f70] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#1a4f70]/20 transition hover:-translate-y-0.5 hover:bg-[#163f59]">
+            <span class="material-symbols-outlined text-[18px]">school</span>
+            Ver cursos
+          </a>
+        </div>
+
+        <button id="menuToggle"
+          class="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100 sm:h-11 sm:w-11 sm:rounded-2xl lg:hidden"
+          aria-label="Abrir menú" type="button">
+          <span class="material-symbols-outlined text-[22px] sm:text-[24px]">menu</span>
+        </button>
+      </div>
+
+      <div id="mobileMenuWrap"
+        class="mx-auto mt-2 hidden max-w-7xl overflow-hidden rounded-[1.2rem] border border-slate-200/80 bg-white/95 shadow-[0_10px_40px_rgba(15,23,42,.08)] backdrop-blur-xl sm:mt-3 sm:rounded-[1.75rem] lg:hidden">
+        <div class="space-y-2 p-3 sm:p-4">
+          <a href="https://www.agujasacupunturaperu.com/demox"
+            class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100">Inicio</a>
+
+          <div class="rounded-3xl border border-slate-200/80 bg-slate-50/70">
+            <button id="mobileCoursesToggle"
+              class="flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-sm font-semibold text-slate-700"
+              type="button">
+              <span class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-2xl bg-[#eef7fb] text-[#1a4f70]"><span
+                    class="material-symbols-outlined text-[20px]">menu_book</span></span>
+                Cursos
+              </span>
+              <span id="mobileCoursesIcon"
+                class="material-symbols-outlined text-[20px] transition">keyboard_arrow_down</span>
+            </button>
+            <div id="mobileCoursesMenu" class="hidden px-3 pb-3">
+              <div class="space-y-2 rounded-2xl bg-white p-2">
+                <div class="rounded-2xl border border-slate-200/80">
+                  <button data-target="presencialesList"
+                    class="mobile-subtoggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-slate-800"
+                    type="button">
+                    <span class="flex items-center gap-3">
+                      <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#eef7fb] text-[#1a4f70]"><span
+                          class="material-symbols-outlined text-[18px]">location_on</span></span>
+                      Presenciales
+                    </span>
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                  <div id="presencialesList" class="hidden px-3 pb-3">
+                    <div class="space-y-1 rounded-xl bg-slate-50 p-2">
+                      <a href="https://www.agujasacupunturaperu.com/cursos-presenciales-2026"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm font-semibold text-[#1a4f70] transition hover:bg-white">Ver
+                        todos los presenciales</a>
+                      <a href="https://www.agujasacupunturaperu.com/formacion-auriculoterapia"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Formación
+                        de Auriculoterapia</a>
+                      <a href="https://www.agujasacupunturaperu.com/formacion-acupuntura"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Formación
+                        Anual de Acupuntura</a>
+                      <a href="https://www.agujasacupunturaperu.com/formacion-masaje-digitopresion"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Masaje
+                        Terapéutico y Digitopresión</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-taller-reflexologia-podal"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Taller:
+                        Reflexología Podal</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-taller-acupuntura-en-paralisis-facial"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Taller:
+                        Acupuntura en Parálisis Facial</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-taller-moxibustion-y-ventosas"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Taller:
+                        Moxibustión y Ventosas</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-taller-acupuntura-estetica"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Taller:
+                        Acupuntura Estética</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-taller-streching-terapeutico"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Taller:
+                        Stretching Terapéutico</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200/80">
+                  <button data-target="onlineList"
+                    class="mobile-subtoggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-slate-800"
+                    type="button">
+                    <span class="flex items-center gap-3">
+                      <span class="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 text-amber-600"><span
+                          class="material-symbols-outlined text-[18px]">laptop_mac</span></span>
+                      Online
+                    </span>
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                  <div id="onlineList" class="hidden px-3 pb-3">
+                    <div class="space-y-1 rounded-xl bg-slate-50 p-2">
+                      <a href="https://www.agujasacupunturaperu.com/cursos-online"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm font-semibold text-[#1a4f70] transition hover:bg-white">Ver
+                        toda la oferta online</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-auriculoterapia"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Curso
+                        de Auriculoterapia</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-masaje-terapeutico-y-digito"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Masaje
+                        Terapéutico y Digitopresión</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-formacion-de-acupuntura"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Formación
+                        de Acupuntura</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-reflexologia"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Curso
+                        de Reflexología</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-taller-paralisis-facial-ter"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Parálisis
+                        Facial con Terapia Manual</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-taller-paralisis-facial-acu"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Parálisis
+                        Facial con Acupuntura y Fisioterapia</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-taller-acupuntura-estetica"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Taller
+                        de Acupuntura Estética</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-taller-de-streching-terapeu"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Taller
+                        de Stretching Terapéutico</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-seminario-de-acupuntura-tun"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Seminario
+                        de Acupuntura Tung</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-seminario-auriculoterapia-y"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Seminario
+                        Auriculoterapia y Acupuntura en Control de Peso</a>
+                      <a href="https://www.agujasacupunturaperu.com/curso-online-seminario-de-reflexologia"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Seminario
+                        de Reflexología</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- <div class="rounded-2xl border border-slate-200/80">
+                  <button data-target="sesionList"
+                    class="mobile-subtoggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-slate-800"
+                    type="button">
+                    <span class="flex items-center gap-3">
+                      <span class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-50 text-emerald-600"><span
+                          class="material-symbols-outlined text-[18px]">school</span></span>
+                      Sesion Cursos
+                    </span>
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                  <div id="sesionList" class="hidden px-3 pb-3">
+                    <div class="space-y-1 rounded-xl bg-slate-50 p-2">
+                      <a href="https://www.agujasacupunturaperu.com/sesion-curso1-1"
+                        class="mobile-nav-link block rounded-xl px-3 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#1a4f70]">Sesion
+                        1</a>
+                    </div>
+                  </div>
+                </div> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200/80 bg-slate-50/70">
+            <button id="mobileMasterclassToggle"
+              class="flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-sm font-semibold text-slate-700"
+              type="button">
+              <span class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-2xl bg-[#eef7fb] text-[#1a4f70]"><span
+                    class="material-symbols-outlined text-[20px]">workspace_premium</span></span>
+                Masterclass
+              </span>
+              <span id="mobileMasterclassIcon"
+                class="material-symbols-outlined text-[20px] transition">keyboard_arrow_down</span>
+            </button>
+            <div id="mobileMasterclassMenu" class="hidden px-3 pb-3">
+              <div class="space-y-1 rounded-2xl bg-white p-2">
+                <a href="https://www.agujasacupunturaperu.com/masterclass-trastornos-musculoesqueleticos"
+                  class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Trastornos
+                  musculoesqueléticos</a>
+                <a href="https://www.agujasacupunturaperu.com/masterclass-trastornos-genitourinarios"
+                  class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Trastornos
+                  genitourinarios</a>
+                <a href="https://www.agujasacupunturaperu.com/masterclass-control-de-peso"
+                  class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Control
+                  de peso</a>
+                <a href="https://www.agujasacupunturaperu.com/masterclass-paralisis-facial"
+                  class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Parálisis
+                  facial</a>
+                <a href="https://www.agujasacupunturaperu.com/masterclass-tratamiento-lumbalgia"
+                  class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-[#1a4f70]">Tratamiento
+                  de lumbalgia</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://www.agujasacupunturaperu.com/productos-v2"
+            class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100">Productos</a>
+          <a href="https://www.agujasacupunturaperu.com/tutorialesinsteip"
+            class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100">Tutoriales</a>
+          <a href="https://www.agujasacupunturaperu.com/sobrenosotros"
+            class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100">Conócenos</a>
+        </div>
+      </div>
+    </nav>
+    <main class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-3 pb-14 pt-3 md:gap-6 md:px-5 md:pb-16 md:pt-6">
+      <section data-reveal class="course-hero relative overflow-hidden rounded-[28px] p-4 md:rounded-[34px] md:p-8 lg:p-10">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,.08),transparent_42%)]"></div>
+        <div class="absolute -left-24 top-12 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,.18),transparent_70%)] blur-2xl"></div>
+        <div class="absolute -right-24 bottom-8 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(125,211,252,.14),transparent_70%)] blur-2xl"></div>
+        <div class="hero-shell lg:grid-cols-[minmax(0,1.02fr)_minmax(360px,.98fr)]">
+          <div class="hero-copy-panel">
+            <div class="space-y-5">
+              <div class="hero-kicker"><span class="material-symbols-outlined text-[17px]">construction</span>Taller online con acceso inmediato</div>
+              <div class="hero-heading">
+                <h1 class="max-w-4xl text-balance text-[2.25rem] font-black leading-[.94] tracking-[-0.06em] text-white sm:text-[2.9rem] md:text-[4.4rem]">Taller de Stretching Terapéutico</h1>
+                <p class="hero-summary">Taller online de stretching terapéutico con acceso por 12 meses y 2 h de contenido.</p>
+                <p class="hero-contact-line">Contacto directo: +51 939 371 250 | ecabanillasbardales@gmail.com</p>
+              </div>
+              <div class="hero-chip-row">
+                <span class="hero-chip"><span class="material-symbols-outlined">construction</span>Taller online</span>
+                <span class="hero-chip"><span class="material-symbols-outlined">laptop_mac</span>Online</span>
+                <span class="hero-chip"><span class="material-symbols-outlined">schedule</span>12 meses</span>
+                <span class="hero-chip"><span class="material-symbols-outlined">payments</span>S/ 90.00</span>
+              </div>
+            </div>
+            <div class="space-y-5">
+              <div class="hero-cta-row">
+                <a href="https://wa.me/51939371250?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Taller%20de%20Stretching%20Terap%C3%A9utico%20online" target="_blank" rel="noopener noreferrer" class="hero-cta-primary"><span class="material-symbols-outlined text-[18px]">forum</span>Inscribirme por WhatsApp</a>
+                <a href="#contenido-programa" class="hero-cta-secondary"><span class="material-symbols-outlined text-[18px]">auto_stories</span>Ver contenido del programa</a>
+                <a href="./cursos-online.html" class="hero-cta-secondary"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Volver a cursos online</a>
+              </div>
+              <div class="hero-stats">
+                <div class="hero-stat">
+                  <span class="hero-stat-label"><span class="material-symbols-outlined">person</span>Docente</span>
+                  <div class="hero-stat-value">Emanuel Cabanillas B.</div>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-label"><span class="material-symbols-outlined">timer</span>Duración</span>
+                  <div class="hero-stat-value">2 horas</div>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-label"><span class="material-symbols-outlined">verified</span>Modalidad</span>
+                  <div class="hero-stat-value">Online y disponible de inmediato</div>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-label"><span class="material-symbols-outlined">public</span>Acceso</span>
+                  <div class="hero-stat-value">Acceso online desde cualquier lugar</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="hero-visual-panel">
+            <div class="hero-poster-shell">
+              <div class="hero-poster-stage">
+                <img src="https://static.wixstatic.com/media/3c52e9_97e2a99c708c41e08d91b37d0030ed35~mv2.png" alt="Taller de Stretching Terapéutico - imagen referencial" class="hero-poster-image" loading="lazy">
+              </div>
+              <div class="hero-poster-meta">
+                <div>
+                  <p class="hero-poster-caption">Imagen principal del programa</p>
+                  <p class="hero-poster-title">Pieza visual del programa presentada completa, centrada y con mejor protagonismo.</p>
+                </div>
+                <p class="hero-poster-price">S/ 90.00</p>
+              </div>
+            </div>
+            <div class="hero-side-note">
+              <div class="hero-note-card">
+                <p class="hero-note-label">Ideal para</p>
+                <p class="hero-note-value">Profesionales y estudiantes que quieren aplicar recursos puntuales con un enfoque práctico.</p>
+              </div>
+              <div class="hero-note-card">
+                <p class="hero-note-label">Inicio</p>
+                <p class="hero-note-value">Disponibilidad inmediata y acceso por 12 meses.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="grid gap-5 lg:grid-cols-[minmax(0,1.12fr)_360px] lg:gap-6">
+        <article id="contenido-programa" data-reveal class="card-modern p-4 sm:p-5 md:p-8">
+          <div class="mb-5 flex items-start gap-3"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-[18px] bg-[#eaf3f8] text-[#1a4f70] sm:h-12 sm:w-12"><span class="material-symbols-outlined text-[20px] sm:text-[22px]">menu_book</span></span><div><h2 class="text-[1.6rem] font-black tracking-[-0.04em] text-slate-900 sm:text-[1.9rem] md:text-[2.3rem]">Contenido del programa</h2><p class="mt-1 text-[13px] leading-6 text-slate-500 md:text-[15px] md:leading-7">Ficha clara, más visual y alineada con la estética general del sitio.</p></div></div>
+          <div class="content-copy space-y-5"><p class="text-[15px] leading-8 text-slate-700 md:text-[16px]">Taller online con disponibilidad inmediata.</p>
+<p class="text-[15px] leading-8 text-slate-700 md:text-[16px]">Ficha del taller:</p>
+<ul class="detail-list space-y-3 rounded-[24px] border border-slate-200/80 bg-slate-50/90 p-5 md:p-6"><li class="flex gap-3 text-[15px] leading-7 text-slate-700"><span class="material-symbols-outlined mt-0.5 text-[18px] text-[#1a4f70]">check_circle</span><span>Tipo: Taller</span></li><li class="flex gap-3 text-[15px] leading-7 text-slate-700"><span class="material-symbols-outlined mt-0.5 text-[18px] text-[#1a4f70]">check_circle</span><span>Acceso: 12 meses</span></li><li class="flex gap-3 text-[15px] leading-7 text-slate-700"><span class="material-symbols-outlined mt-0.5 text-[18px] text-[#1a4f70]">check_circle</span><span>Duración académica: 2 h</span></li><li class="flex gap-3 text-[15px] leading-7 text-slate-700"><span class="material-symbols-outlined mt-0.5 text-[18px] text-[#1a4f70]">check_circle</span><span>Docente: Emanuel Cabanillas B.</span></li><li class="flex gap-3 text-[15px] leading-7 text-slate-700"><span class="material-symbols-outlined mt-0.5 text-[18px] text-[#1a4f70]">check_circle</span><span>Enfoque: stretching terapéutico</span></li></ul></div>
+        </article>
+        <aside class="space-y-6">
+          <div data-reveal class="card-modern p-4 sm:p-5 md:p-6">
+            <div class="mb-5 flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-[18px] bg-slate-100 text-[#1a4f70]"><span class="material-symbols-outlined text-[21px]">dashboard_customize</span></span><h2 class="text-[1.45rem] font-black tracking-[-0.04em] text-slate-900 sm:text-[1.7rem]">Ficha rápida</h2></div>
+            <div class="space-y-3">
+              <div class="rounded-[24px] border border-slate-200/80 bg-slate-50/85 p-4"><span class="meta-label text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Tipo</span><div class="meta-value mt-2 text-[15px] font-bold leading-7 text-slate-900">Taller</div></div>
+              <div class="rounded-[24px] border border-slate-200/80 bg-slate-50/85 p-4"><span class="meta-label text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Precio / inversión</span><div class="meta-value mt-2 text-[15px] font-bold leading-7 text-slate-900">S/ 90.00</div></div>
+              <div class="rounded-[24px] border border-slate-200/80 bg-slate-50/85 p-4"><span class="meta-label text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Inscripciones</span><div class="meta-value mt-2 text-[15px] font-bold leading-7 text-slate-900">+51 939 371 250</div></div>
+              
+            </div>
+          </div>
+          <div data-reveal class="card-modern p-4 sm:p-5 md:p-6"><div class="mb-5 flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-[18px] bg-slate-100 text-[#1a4f70]"><span class="material-symbols-outlined text-[21px]">interests</span></span><h2 class="text-[1.45rem] font-black tracking-[-0.04em] text-slate-900 sm:text-[1.6rem]">También te puede interesar</h2></div><div class="space-y-3"><a href="./curso-taller-reflexologia-podal.html" class="block rounded-[24px] border border-slate-200/80 bg-slate-50/80 p-4 transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:shadow-[0_16px_30px_rgba(15,23,42,.07)]"><p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Taller</p><p class="mt-2 text-[15px] font-bold leading-6 text-slate-900 sm:text-[16px] sm:leading-7">Taller: Reflexología Podal</p></a><a href="./curso-taller-acupuntura-en-paralisis-facial.html" class="block rounded-[24px] border border-slate-200/80 bg-slate-50/80 p-4 transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:shadow-[0_16px_30px_rgba(15,23,42,.07)]"><p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Taller</p><p class="mt-2 text-[15px] font-bold leading-6 text-slate-900 sm:text-[16px] sm:leading-7">Taller: Acupuntura en Parálisis Facial</p></a><a href="./curso-taller-moxibustion-y-ventosas.html" class="block rounded-[24px] border border-slate-200/80 bg-slate-50/80 p-4 transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:shadow-[0_16px_30px_rgba(15,23,42,.07)]"><p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Taller</p><p class="mt-2 text-[15px] font-bold leading-6 text-slate-900 sm:text-[16px] sm:leading-7">Taller: Moxibustión y Ventosas</p></a></div></div>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <a class="floating-wa" href="https://wa.me/51939371250?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Taller%20de%20Stretching%20Terap%C3%A9utico" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span class="wa-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.78 11.78 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.66a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.42Zm-8.45 18.3h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.88 9.88 0 0 1-1.52-5.23C2.16 6.45 6.61 2 12.07 2a9.83 9.83 0 0 1 6.98 2.89 9.8 9.8 0 0 1 2.89 6.98c0 5.46-4.45 9.91-9.87 9.91Zm5.43-7.42c-.3-.15-1.77-.87-2.04-.96-.27-.1-.46-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.9-2.2-.24-.58-.49-.5-.66-.5h-.57c-.2 0-.52.07-.79.37s-1.03 1-1.03 2.45 1.05 2.85 1.2 3.05c.15.2 2.06 3.15 5 4.41.7.3 1.24.48 1.66.61.7.22 1.34.19 1.85.12.56-.08 1.77-.72 2.02-1.42.25-.7.25-1.31.17-1.43-.07-.12-.27-.2-.57-.35Z"/></svg></span></a>
+  <script>
+    
+    const menuToggle = document.getElementById("menuToggle");
+    const navbar = document.getElementById("navbar");
+    const navSpacer = document.getElementById("navSpacer");
+    const mobileMenuWrap = document.getElementById("mobileMenuWrap");
+    const mobileCoursesToggle = document.getElementById("mobileCoursesToggle");
+    const mobileCoursesMenu = document.getElementById("mobileCoursesMenu");
+    const mobileCoursesIcon = document.getElementById("mobileCoursesIcon");
+    const mobileMasterclassToggle = document.getElementById("mobileMasterclassToggle");
+    const mobileMasterclassMenu = document.getElementById("mobileMasterclassMenu");
+    const mobileMasterclassIcon = document.getElementById("mobileMasterclassIcon");
+    const mobileSubtoggles = document.querySelectorAll(".mobile-subtoggle");
+
+    const desktopCoursesWrap = document.getElementById("desktopCoursesWrap");
+    const desktopCoursesToggle = document.getElementById("desktopCoursesToggle");
+    const desktopCoursesMenu = document.getElementById("desktopCoursesMenu");
+    const desktopCoursesChevron = document.getElementById("desktopCoursesChevron");
+    const desktopMasterclassWrap = document.getElementById("desktopMasterclassWrap");
+    const desktopMasterclassToggle = document.getElementById("desktopMasterclassToggle");
+    const desktopMasterclassMenu = document.getElementById("desktopMasterclassMenu");
+    const desktopMasterclassChevron = document.getElementById("desktopMasterclassChevron");
+    const desktopPresencialesToggle = document.getElementById("desktopPresencialesToggle");
+    const desktopOnlineToggle = document.getElementById("desktopOnlineToggle");
+    const desktopSesionToggle = document.getElementById("desktopSesionToggle");
+    const desktopSesionPanel = document.getElementById("desktopSesionPanel");
+    const desktopPresencialesPanel = document.getElementById("desktopPresencialesPanel");
+    const desktopOnlinePanel = document.getElementById("desktopOnlinePanel");
+
+    function updateNavSpacer() {
+      if (!navbar || !navSpacer) return;
+      if (document.body.classList.contains("embed-mode")) {
+        navSpacer.style.height = "0px";
+        return;
+      }
+      const navHeight = Math.ceil(navbar.getBoundingClientRect().height);
+      navSpacer.style.height = `${navHeight + 5}px`;
+    }
+
+    function closeDesktopPanels() {
+      desktopPresencialesPanel?.classList.add("hidden");
+      desktopOnlinePanel?.classList.add("hidden");
+      desktopSesionPanel?.classList.add("hidden");
+    }
+
+    function closeDesktopCoursesMenu() {
+      desktopCoursesMenu?.classList.add("hidden");
+      if (desktopCoursesChevron) desktopCoursesChevron.style.transform = "rotate(0deg)";
+      desktopCoursesToggle?.setAttribute("aria-expanded", "false");
+      closeDesktopPanels();
+    }
+
+    function closeDesktopMasterclassMenu() {
+      desktopMasterclassMenu?.classList.add("hidden");
+      if (desktopMasterclassChevron) desktopMasterclassChevron.style.transform = "rotate(0deg)";
+      desktopMasterclassToggle?.setAttribute("aria-expanded", "false");
+    }
+
+    function openDesktopCoursesMenu() {
+      closeDesktopMasterclassMenu();
+      desktopCoursesMenu?.classList.remove("hidden");
+      if (desktopCoursesChevron) desktopCoursesChevron.style.transform = "rotate(180deg)";
+      desktopCoursesToggle?.setAttribute("aria-expanded", "true");
+    }
+
+    function openDesktopMasterclassMenu() {
+      closeDesktopCoursesMenu();
+      desktopMasterclassMenu?.classList.remove("hidden");
+      if (desktopMasterclassChevron) desktopMasterclassChevron.style.transform = "rotate(180deg)";
+      desktopMasterclassToggle?.setAttribute("aria-expanded", "true");
+    }
+
+    menuToggle?.addEventListener("click", () => {
+      mobileMenuWrap?.classList.toggle("hidden");
+      const icon = menuToggle.querySelector(".material-symbols-outlined");
+      if (icon) {
+        icon.textContent = mobileMenuWrap.classList.contains("hidden") ? "menu" : "close";
+      }
+      updateNavSpacer();
+    });
+
+    mobileCoursesToggle?.addEventListener("click", () => {
+      mobileCoursesMenu?.classList.toggle("hidden");
+      if (mobileCoursesIcon) {
+        mobileCoursesIcon.style.transform = mobileCoursesMenu.classList.contains("hidden") ? "rotate(0deg)" : "rotate(180deg)";
+      }
+    });
+
+    mobileMasterclassToggle?.addEventListener("click", () => {
+      mobileMasterclassMenu?.classList.toggle("hidden");
+      if (mobileMasterclassIcon) {
+        mobileMasterclassIcon.style.transform = mobileMasterclassMenu.classList.contains("hidden") ? "rotate(0deg)" : "rotate(180deg)";
+      }
+    });
+
+    mobileSubtoggles.forEach((button) => {
+      button.addEventListener("click", () => {
+        const targetId = button.getAttribute("data-target");
+        const panel = document.getElementById(targetId);
+        const icon = button.querySelector(".material-symbols-outlined:last-child");
+        panel?.classList.toggle("hidden");
+        if (icon && panel) {
+          icon.textContent = panel.classList.contains("hidden") ? "add" : "remove";
+        }
+      });
+    });
+
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenuWrap?.classList.add("hidden");
+        const icon = menuToggle?.querySelector(".material-symbols-outlined");
+        if (icon) icon.textContent = "menu";
+        updateNavSpacer();
+      });
+    });
+
+    desktopCoursesToggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isHidden = desktopCoursesMenu?.classList.contains("hidden");
+      if (isHidden) openDesktopCoursesMenu();
+      else closeDesktopCoursesMenu();
+    });
+
+    desktopMasterclassToggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isHidden = desktopMasterclassMenu?.classList.contains("hidden");
+      if (isHidden) openDesktopMasterclassMenu();
+      else closeDesktopMasterclassMenu();
+    });
+
+    desktopPresencialesToggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      desktopOnlinePanel?.classList.add("hidden");
+      desktopSesionPanel?.classList.add("hidden");
+      desktopPresencialesPanel?.classList.toggle("hidden");
+    });
+
+    desktopOnlineToggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      desktopPresencialesPanel?.classList.add("hidden");
+      desktopSesionPanel?.classList.add("hidden");
+      desktopOnlinePanel?.classList.toggle("hidden");
+    });
+
+    desktopSesionToggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      desktopPresencialesPanel?.classList.add("hidden");
+      desktopOnlinePanel?.classList.add("hidden");
+      desktopSesionPanel?.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (desktopCoursesWrap && !desktopCoursesWrap.contains(e.target)) {
+        closeDesktopCoursesMenu();
+      }
+      if (desktopMasterclassWrap && !desktopMasterclassWrap.contains(e.target)) {
+        closeDesktopMasterclassMenu();
+      }
+    });
+
+    // Window scroll, load, resize listeners for spacer and shadow
+    window.addEventListener("scroll", () => {
+      const container = navbar?.firstElementChild;
+      if (!container) return;
+      if (window.scrollY > 14) {
+        container.classList.add("shadow-[0_16px_50px_rgba(15,23,42,.12)]");
+      } else {
+        container.classList.remove("shadow-[0_16px_50px_rgba(15,23,42,.12)]");
+      }
+    });
+
+    updateNavSpacer();
+    window.addEventListener("load", updateNavSpacer);
+    window.addEventListener("resize", () => {
+      updateNavSpacer();
+      if (window.innerWidth >= 1024) {
+        mobileMenuWrap?.classList.add("hidden");
+        const icon = menuToggle?.querySelector(".material-symbols-outlined");
+        if (icon) icon.textContent = "menu";
+      } else {
+        closeDesktopCoursesMenu();
+      }
+    });
+
+    desktopCoursesMenu?.addEventListener("click", (e) => e.stopPropagation());
+    desktopMasterclassMenu?.addEventListener("click", (e) => e.stopPropagation());
+    desktopPresencialesPanel?.addEventListener("click", (e) => e.stopPropagation());
+    desktopOnlinePanel?.addEventListener("click", (e) => e.stopPropagation());
+    desktopSesionPanel?.addEventListener("click", (e) => e.stopPropagation());
+  </script>
+</body>
+</html>
